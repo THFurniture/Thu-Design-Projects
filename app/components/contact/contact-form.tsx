@@ -1,27 +1,20 @@
-import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { useFetcher } from "react-router";
 import { Button } from "../../ui/button";
+import type { ContactActionData } from "../../lib/contact-form.server";
 
-export default function ContactForm() {
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
+type ContactFormProps = {
+  startedAt: number;
+};
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setPending(true);
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData);
+const fieldClassName =
+  "w-full rounded-none bg-[#121212]/70 border-b border-white/10 px-0 py-4 text-white caret-[#EFEDE8] shadow-[inset_0_0_0_1000px_rgba(18,18,18,0.7)] outline-none transition-colors placeholder:text-white/35 focus:border-[#8B877D] focus:bg-[#121212]/90 autofill:[-webkit-text-fill-color:#ffffff] autofill:shadow-[inset_0_0_0_1000px_rgba(18,18,18,0.95)]";
 
-    try {
-      // Prepared for Resend API call here
-      console.log("Resend Payload:", data);
-      setMessage("Inquiry sent. We will respond within 48 hours.");
-    } catch (error) {
-      setMessage("Delivery failed. Please try again.");
-    } finally {
-      setPending(false);
-    }
-  }
+export default function ContactForm({ startedAt }: ContactFormProps) {
+  const fetcher = useFetcher<ContactActionData>();
+  const pending = fetcher.state !== "idle";
+  const response = fetcher.data;
+  const fieldErrors = response?.fieldErrors;
 
   return (
     <section className="relative min-h-screen bg-[#121212] flex flex-col lg:flex-row overflow-hidden">
@@ -39,15 +32,41 @@ export default function ContactForm() {
             <span className="italic font-light text-[#8B877D]">With us</span>
           </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-10">
+          <fetcher.Form method="post" className="space-y-10">
+            <input type="hidden" name="startedAt" value={startedAt} />
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="company">Company</label>
+              <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div className="space-y-2">
-                <label className="text-[9px] uppercase tracking-[0.4em] text-[#8B877D] font-bold">Identity</label>
-                <input required name="name" type="text" placeholder="Your Name" className="w-full bg-transparent border-b border-white/10 py-4 text-white focus:outline-none focus:border-[#8B877D] transition-colors" />
+                <label htmlFor="contact-name" className="text-[9px] uppercase tracking-[0.4em] text-[#8B877D] font-bold">Identity</label>
+                <input
+                  id="contact-name"
+                  required
+                  name="name"
+                  type="text"
+                  placeholder="Your Name"
+                  maxLength={120}
+                  aria-invalid={fieldErrors?.name ? true : undefined}
+                  className={fieldClassName}
+                />
+                {fieldErrors?.name && <p className="text-xs text-red-300">{fieldErrors.name}</p>}
               </div>
               <div className="space-y-2">
-                <label className="text-[9px] uppercase tracking-[0.4em] text-[#8B877D] font-bold">Email</label>
-                <input required name="email" type="email" placeholder="email@domain.com" className="w-full bg-transparent border-b border-white/10 py-4 text-white focus:outline-none focus:border-[#8B877D] transition-colors" />
+                <label htmlFor="contact-email" className="text-[9px] uppercase tracking-[0.4em] text-[#8B877D] font-bold">Email</label>
+                <input
+                  id="contact-email"
+                  required
+                  name="email"
+                  type="email"
+                  placeholder="email@domain.com"
+                  maxLength={254}
+                  aria-invalid={fieldErrors?.email ? true : undefined}
+                  className={fieldClassName}
+                />
+                {fieldErrors?.email && <p className="text-xs text-red-300">{fieldErrors.email}</p>}
               </div>
             </div>
 
@@ -56,18 +75,29 @@ export default function ContactForm() {
               <div className="flex flex-wrap gap-3">
                 {['Residential', 'Interior', 'Consultation'].map((type) => (
                   <label key={type} className="cursor-pointer">
-                    <input type="radio" name="scope" value={type} className="peer hidden" />
+                    <input required type="radio" name="scope" value={type} className="peer hidden" />
                     <span className="px-5 py-2 border border-white/10 text-white/30 text-[10px] uppercase tracking-widest peer-checked:bg-white peer-checked:text-black transition-all">
                       {type}
                     </span>
                   </label>
                 ))}
               </div>
+              {fieldErrors?.scope && <p className="text-xs text-red-300">{fieldErrors.scope}</p>}
             </div>
 
             <div className="space-y-2">
-              <label className="text-[9px] uppercase tracking-[0.4em] text-[#8B877D] font-bold">Message</label>
-              <textarea name="message" rows={3} placeholder="Tell us about the space..." className="w-full bg-transparent border-b border-white/10 py-4 text-white focus:outline-none focus:border-[#8B877D] transition-colors resize-none" />
+              <label htmlFor="contact-message" className="text-[9px] uppercase tracking-[0.4em] text-[#8B877D] font-bold">Message</label>
+              <textarea
+                id="contact-message"
+                required
+                name="message"
+                rows={3}
+                placeholder="Tell us about the space..."
+                maxLength={4000}
+                aria-invalid={fieldErrors?.message ? true : undefined}
+                className={`${fieldClassName} resize-none`}
+              />
+              {fieldErrors?.message && <p className="text-xs text-red-300">{fieldErrors.message}</p>}
             </div>
 
             <div className="pt-6">
@@ -75,9 +105,13 @@ export default function ContactForm() {
                 {pending ? "Processing..." : "Submit Inquiry"}
               </Button>
             </div>
-          </form>
+          </fetcher.Form>
 
-          {message && <p className="mt-6 text-[#8B877D] text-sm italic font-serif">{message}</p>}
+          {response?.message && (
+            <p className={`mt-6 text-sm italic font-serif ${response.ok ? "text-[#8B877D]" : "text-red-300"}`}>
+              {response.message}
+            </p>
+          )}
         </motion.div>
       </div>
 

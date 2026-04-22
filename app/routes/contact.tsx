@@ -1,5 +1,19 @@
 import ContactForm from "../components/contact/contact-form";
+import { handleContactFormSubmission } from "../lib/contact-form.server";
+import type { ContactActionData } from "../lib/contact-form.server";
 import type { Route } from "./+types/contact";
+import { data } from "react-router";
+
+export function loader() {
+    return {
+        startedAt: Date.now(),
+    };
+}
+
+export async function action({ request }: Route.ActionArgs) {
+    const result: ContactActionData = await handleContactFormSubmission(request);
+    return data(result, { status: result.ok ? 200 : 400 });
+}
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -16,10 +30,10 @@ export function meta({ }: Route.MetaArgs) {
     ];
 }
 
-export default function Contact() {
+export default function Contact({ loaderData }: Route.ComponentProps) {
     return (
         <main>
-            <ContactForm />
+            <ContactForm startedAt={loaderData.startedAt} />
         </main>
     );
 }
