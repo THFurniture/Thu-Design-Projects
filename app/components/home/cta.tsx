@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion } from "framer-motion";
 
 export default function HomeHero() {
@@ -9,7 +10,7 @@ export default function HomeHero() {
           
           {/* Headline - Occupies the Left/Center */}
           <div className="lg:col-span-8">
-            <motion.h1 
+            <motion.h2
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1.2, delay: 0.2 }}
@@ -18,7 +19,7 @@ export default function HomeHero() {
               Quiet <br />
               <span className="italic font-light text-[#8B877D] ml-[15%]">Luxury.</span> <br />
               Deep <span className="font-sans font-thin tracking-widest text-4xl md:text-[4vw] align-middle opacity-40 ml-4">/ Resonance</span>
-            </motion.h1>
+            </motion.h2>
           </div>
 
           {/* Masked Image - Occupies the Right */}
@@ -30,6 +31,7 @@ export default function HomeHero() {
               className="relative w-full aspect-[3/4] max-w-[400px] overflow-hidden group shadow-2xl"
             >
               <motion.img 
+                {...imageAttributes("/projects/king_georges_way_815/king-georges-way-815-west-vancouver-1.avif")}
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 1.5 }}
                 src="/projects/king_georges_way_815/king-georges-way-815-west-vancouver-1.avif" 

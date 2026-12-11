@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { Project } from "~/data/projects";
@@ -358,6 +359,7 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
               >
                 <div className={`relative ${index === 0 ? "aspect-[4/3]" : "aspect-[4/3]"} overflow-hidden bg-[#E8E6E1]`}>
                   <motion.img
+                    {...imageAttributes(image)}
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}
                     src={image}
@@ -471,6 +473,7 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
                 style={{ willChange: zoom > 1 ? "transform" : "auto" }}
               >
                 <img
+                  {...imageAttributes(selectedImage)}
                   src={selectedImage}
                   alt={`${project.name} - Full view`}
                   className="max-w-[90vw] max-h-[85vh] object-contain select-none pointer-events-none"
@@ -531,6 +534,7 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
                   }`}
                 >
                   <img
+                    {...imageAttributes(img)}
                     src={img}
                     alt={`Thumbnail ${idx + 1}`}
                     className="w-full h-full object-cover"

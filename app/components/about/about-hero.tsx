@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router";
@@ -31,6 +32,8 @@ export default function AboutHero() {
       >
         <div className="absolute inset-0 bg-black/40 z-10" /> {/* Darken overlay */}
         <img 
+          {...imageAttributes("/projects/king_georges_way_830/king-georges-way-830-west-vancouver-3.avif")}
+          fetchPriority="high"
           src="/projects/king_georges_way_830/king-georges-way-830-west-vancouver-3.avif"
           alt="Architectural Interior"
           className="h-full w-full object-cover"

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion } from "framer-motion";
 import { useFetcher } from "react-router";
 import { Button } from "../../ui/button";
@@ -27,10 +28,10 @@ export default function ContactForm({ startedAt }: ContactFormProps) {
           transition={{ duration: 0.8 }}
           className="max-w-2xl"
         >
-          <h2 className="text-white text-5xl md:text-8xl font-serif tracking-tighter mb-16">
+          <h1 className="text-white text-5xl md:text-8xl font-serif tracking-tighter mb-16">
             Inquire <br />
             <span className="italic font-light text-[#8B877D]">With us</span>
-          </h2>
+          </h1>
 
           <fetcher.Form method="post" className="space-y-10">
             <input type="hidden" name="startedAt" value={startedAt} />
@@ -119,10 +120,13 @@ export default function ContactForm({ startedAt }: ContactFormProps) {
       <div className="hidden lg:block w-2/5 relative">
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           <motion.img 
+            {...imageAttributes("/projects/claysmith_rd_8128/claysmith-rd-8128-richmond-10.avif")}
             initial={{ scale: 1.2, opacity: 0 }}
             animate={{ scale: 1, opacity: 0.7 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            src="/projects/claysmith_rd_8128/claysmith-rd-8128-richmond-10.avif" 
+            src="/projects/claysmith_rd_8128/claysmith-rd-8128-richmond-10.avif"
+            alt=""
+            role="presentation"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#121212] via-transparent to-transparent" />

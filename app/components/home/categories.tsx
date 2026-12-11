@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
 
@@ -30,6 +31,7 @@ function CategoryCard({ label, title, to, imageUrl, index }: CategoryCardProps) 
         {/* Image Container */}
         <div className={`${aspectRatios[index]} w-full overflow-hidden`}>
           <motion.img
+            {...imageAttributes(imageUrl)}
             whileHover={{ scale: 1.1 }}
             transition={{ duration: 1.5, ease: [0.33, 1, 0.68, 1] }}
             src={imageUrl}
@@ -124,10 +126,10 @@ export default function Categories() {
               viewport={{ once: true }}
               transition={{ duration: 1 }}
             >
-              <h4 className="text-[10px] uppercase tracking-[0.5em] text-[#8B877D] mb-6 font-bold flex items-center gap-4">
+              <p className="text-[10px] uppercase tracking-[0.5em] text-[#8B877D] mb-6 font-bold flex items-center gap-4">
                 <span className="h-[1px] w-12 bg-[#8B877D]/30" />
                 Portfolio
-              </h4>
+              </p>
               <h2 className="text-[#1A1A1A] text-5xl md:text-7xl font-serif leading-none tracking-tighter">
                 Selected <br />
                 <span className="italic font-light pl-12 md:pl-24">Works</span>

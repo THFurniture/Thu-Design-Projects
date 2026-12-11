@@ -1,3 +1,4 @@
+import { imageAttributes } from "../image-attributes";
 import React from "react";
 import { Link } from "react-router";
 
@@ -9,6 +10,8 @@ export default function Footer() {
                     <div className="col-span-1 md:col-span-2">
                         <Link to="/" className="flex items-center gap-3 group mb-8 w-fit">
                             <img
+                                {...imageAttributes("/logos/THU_Design_Projects_nobg_white.png", "200px")}
+                                loading="lazy"
                                 src="/logos/THU_Design_Projects_nobg_white.png"
                                 alt="Thu Design Projects Logo"
                                 className="h-20 md:h-32 w-auto object-contain select-none transition-all hover:opacity-80"

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
 
@@ -73,6 +74,7 @@ export default function Intro() {
               className="relative aspect-[4/5] md:aspect-[16/10] overflow-hidden shadow-2xl"
             >
               <motion.img
+                {...imageAttributes(introImage)}
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 1.5 }}
                 src={introImage}

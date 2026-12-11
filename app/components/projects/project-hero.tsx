@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router";
@@ -31,6 +32,8 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 z-10" />
         {project.hasImages && project.thumbnail ? (
           <img
+            {...imageAttributes(project.thumbnail, "144px")}
+            fetchPriority="high"
             src={project.thumbnail}
             alt={project.name}
             className="h-full w-full object-cover"

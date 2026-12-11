@@ -18,9 +18,9 @@ function Stat({ value, label, index }: StatProps) {
     >
       <div className="flex items-baseline gap-3">
         <span className="text-[10px] font-serif italic text-[#8B877D]">0{index + 1}</span>
-        <h4 className="text-5xl md:text-7xl font-serif text-[#1A1A1A] tracking-tighter">
+        <p className="text-5xl md:text-7xl font-serif text-[#1A1A1A] tracking-tighter">
           {value}
-        </h4>
+        </p>
       </div>
       
       <div className="flex flex-col gap-1">
@@ -54,10 +54,10 @@ export default function Stats() {
               viewport={{ once: true }}
               transition={{ duration: 1 }}
             >
-              <h3 className="text-[10px] uppercase tracking-[0.5em] text-[#8B877D] mb-8 font-bold flex items-center gap-4">
+              <p className="text-[10px] uppercase tracking-[0.5em] text-[#8B877D] mb-8 font-bold flex items-center gap-4">
                 <span className="w-2 h-2 rounded-full bg-black/10" />
                 The Impact
-              </h3>
+              </p>
               
               <h2 className="text-[#1A1A1A] text-3xl md:text-4xl font-serif leading-tight mb-8">
                 A Decade of <br />

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
@@ -70,6 +71,7 @@ export default function Detailing() {
               className="relative z-10 w-full md:w-4/5 aspect-[4/5] overflow-hidden shadow-2xl"
             >
               <img 
+                {...imageAttributes("/about-imgs/about-craftsmanship-1.avif")}
                 src="/about-imgs/about-craftsmanship-1.avif"
                 alt="Material Detail"
                 className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-1000"
@@ -82,6 +84,7 @@ export default function Detailing() {
               className="absolute top-0 left-0 w-32 md:w-48 aspect-square z-20 overflow-hidden shadow-xl hidden md:block border-8 border-[#F9F8F6]"
             >
               <img 
+                {...imageAttributes("/about-imgs/about-craftsmanship-2.avif")}
                 src="/about-imgs/about-craftsmanship-2.avif"
                 className="w-full h-full object-cover"
                 alt="Texture"
@@ -94,6 +97,7 @@ export default function Detailing() {
               className="absolute bottom-0 right-0 w-40 md:w-64 aspect-[3/4] z-20 overflow-hidden shadow-xl hidden md:block border-8 border-[#F9F8F6]"
             >
               <img 
+                {...imageAttributes("/about-imgs/about-craftsmanship-3.avif")}
                 src="/about-imgs/about-craftsmanship-3.avif"
                 className="w-full h-full object-cover"
                 alt="Junction detail"

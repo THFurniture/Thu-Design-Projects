@@ -1,5 +1,8 @@
+import { socialPreview } from "../social-preview";
+import { imageAttributes } from "../image-attributes";
+import { siteOrigin } from "../site";
 import { motion } from "framer-motion";
-import { Link } from "react-router";
+import { data, Link } from "react-router";
 import type { Route } from "./+types/projects.$slug";
 import { 
   getProjectBySlug, 
@@ -10,6 +13,10 @@ import {
 import ProjectHero from "~/components/projects/project-hero";
 import ProjectGallery from "~/components/projects/project-gallery";
 
+export function loader({ params }: Route.LoaderArgs) {
+  return data(null, { status: getProjectBySlug(params.slug) ? 200 : 404 });
+}
+
 export function meta({ params }: Route.MetaArgs) {
   const project = getProjectBySlug(params.slug);
   const title = project ? `${project.name} | THU Design Projects` : "Project Not Found";
@@ -18,14 +25,20 @@ export function meta({ params }: Route.MetaArgs) {
     : "Project not found.";
 
   return [
+    ...(project?.hasImages ? [
+      { tagName: "link" as const, rel: "canonical", href: new URL("/projects/" + project.slug, siteOrigin).href },
+      { property: "og:url", content: new URL("/projects/" + project.slug, siteOrigin).href },
+    ] : [{ name: "robots", content: "noindex" }]),
     { title },
     { name: "description", content: description },
+    { property: "og:type", content: "website" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: project?.thumbnail || "/projects/sandhurst_pl_1416/sandhurst-pl-1416-west-vancouver-1.avif" },
+    { property: "og:image", content: new URL(socialPreview(project?.thumbnail ?? undefined), siteOrigin).href },
+    { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: project?.thumbnail || "/projects/sandhurst_pl_1416/sandhurst-pl-1416-west-vancouver-1.avif" },
+    { name: "twitter:image", content: new URL(socialPreview(project?.thumbnail ?? undefined), siteOrigin).href },
   ];
 }
 
@@ -134,6 +147,7 @@ function ProjectNavigation({ project, nextProject, prevProject }: ProjectNavigat
                 {prevProject.hasImages && prevProject.thumbnail && (
                   <div className="hidden lg:block w-20 h-20 overflow-hidden">
                     <img
+                      {...imageAttributes(prevProject.thumbnail, "144px")}
                       src={prevProject.thumbnail}
                       alt={prevProject.name}
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
@@ -154,6 +168,7 @@ function ProjectNavigation({ project, nextProject, prevProject }: ProjectNavigat
                 {nextProject.hasImages && nextProject.thumbnail && (
                   <div className="hidden lg:block w-20 h-20 overflow-hidden">
                     <img
+                      {...imageAttributes(nextProject.thumbnail, "144px")}
                       src={nextProject.thumbnail}
                       alt={nextProject.name}
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"

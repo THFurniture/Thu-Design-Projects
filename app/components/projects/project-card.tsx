@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
 import type { Project } from "~/data/projects";
@@ -27,6 +28,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="aspect-[4/5] w-full overflow-hidden">
           {project.hasImages && project.thumbnail ? (
             <img
+              {...imageAttributes(project.thumbnail, "144px")}
               src={project.thumbnail}
               alt={project.name}
               loading="lazy"

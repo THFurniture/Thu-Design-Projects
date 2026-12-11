@@ -1,3 +1,4 @@
+import { imageAttributes } from "../image-attributes";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, NavLink } from "react-router";
 
@@ -85,6 +86,7 @@ export default function Navbar() {
                             onClick={() => setMenuOpen(false)}
                         >
                             <img
+                                {...imageAttributes("/logos/THU_Design_Projects_nobg_black.png", "200px")}
                                 src="/logos/THU_Design_Projects_nobg_black.png"
                                 alt="Thu Design Projects Logo"
                                 className={[

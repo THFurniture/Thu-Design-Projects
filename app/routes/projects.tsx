@@ -1,3 +1,6 @@
+import { socialPreview } from "../social-preview";
+import { imageAttributes } from "../image-attributes";
+import { siteOrigin } from "../site";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router";
@@ -13,14 +16,18 @@ import ProjectFilters from "~/components/projects/project-filters";
 
 export function meta({}: Route.MetaArgs) {
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/projects", siteOrigin).href },
+    { property: "og:url", content: new URL("/projects", siteOrigin).href },
     { title: "THU Design Projects | Our Projects" },
     { name: "description", content: "Explore our portfolio of luxury residential design projects across Vancouver and the Lower Mainland." },
-    { property: "og:title", content: "THU Design Projects | Our Projects" },
+    { property: "og:type", content: "website" },
+        { property: "og:title", content: "THU Design Projects | Our Projects" },
     { property: "og:description", content: "Explore our portfolio of luxury residential design projects across Vancouver and the Lower Mainland." },
-    { property: "og:image", content: "/projects/king_georges_way_815/king-georges-way-815-west-vancouver-1.avif" },
-    { name: "twitter:title", content: "THU Design Projects | Our Projects" },
+    { property: "og:image", content: new URL(socialPreview("/projects/king_georges_way_815/king-georges-way-815-west-vancouver-1.avif"), siteOrigin).href },
+    { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "THU Design Projects | Our Projects" },
     { name: "twitter:description", content: "Explore our portfolio of luxury residential design projects across Vancouver and the Lower Mainland." },
-    { name: "twitter:image", content: "/projects/king_georges_way_815/king-georges-way-815-west-vancouver-1.avif" },
+    { name: "twitter:image", content: new URL(socialPreview("/projects/king_georges_way_815/king-georges-way-815-west-vancouver-1.avif"), siteOrigin).href },
   ];
 }
 
@@ -133,6 +140,7 @@ function ProjectsHero() {
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20 z-10" />
         <img
+          {...imageAttributes("/projects/sandhurst_pl_1416/sandhurst-pl-1416-west-vancouver-11.avif")}
           src="/projects/sandhurst_pl_1416/sandhurst-pl-1416-west-vancouver-11.avif"
           alt="Projects Background"
           className="h-full w-full object-cover"

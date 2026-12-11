@@ -1,21 +1,29 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
-const FALLBACK_DELAY_MS = 3000;
-
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
   const [videoError, setVideoError] = useState(false);
-  const [fallbackReady, setFallbackReady] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    import("@mux/mux-player");
-  }, []);
+    let cancelled = false;
+    const loadPlayer = () => {
+      void import("@mux/mux-player").then(
+        () => { if (!cancelled) setVideoReady(true); },
+        () => { if (!cancelled) setVideoError(true); },
+      );
+    };
 
-  useEffect(() => {
-    const timer = setTimeout(() => setFallbackReady(true), FALLBACK_DELAY_MS);
-    return () => clearTimeout(timer);
+    if (document.readyState === "complete") loadPlayer();
+    else window.addEventListener("load", loadPlayer, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", loadPlayer);
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -25,7 +33,6 @@ export default function Hero() {
 
   const fallbackImage = "/projects/king_georges_way_830/king-georges-way-830-west-vancouver-9.avif";
   const playbackId = "c6Od2c4k0200v2RS8BzpedacH4bscGAD529S8DWWCqLlU";
-  const canPlayVideo = playbackId.trim().length > 0;
 
   // Parallax and Scale effects
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
@@ -40,21 +47,22 @@ export default function Hero() {
       {/* Background with Cinematic Reveal */}
       <motion.div
         style={{ y, scale }}
-        initial={{ scale: 1.2, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
+        initial={{ scale: 1.2 }}
+        animate={{ scale: 1 }}
         transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 z-10" />
 
-        {!canPlayVideo || (videoError && fallbackReady) ? (
-          <img
-            src={fallbackImage}
-            alt="Luxury Architecture"
-            className="h-full w-full object-cover"
-          />
-        ) : (
+        <img
+          {...imageAttributes(fallbackImage)}
+          fetchPriority="high"
+          src={fallbackImage}
+          alt="Luxury residential architecture in West Vancouver"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {videoReady && !videoError && (
           <mux-player
             playback-id={playbackId}
             stream-type="on-demand"
@@ -62,9 +70,9 @@ export default function Hero() {
             muted
             loop
             playsinline
-            preload="auto"
-            poster={fallbackReady ? fallbackImage : undefined}
-            className="block h-full w-full object-cover"
+            preload="metadata"
+            poster=""
+            className="relative block h-full w-full object-cover"
             style={
               {
                 width: "100%",

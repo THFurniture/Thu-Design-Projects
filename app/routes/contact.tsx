@@ -1,3 +1,5 @@
+import { socialPreview } from "../social-preview";
+import { siteOrigin } from "../site";
 import ContactForm from "../components/contact/contact-form";
 import { handleContactFormSubmission } from "../lib/contact-form.server";
 import type { ContactActionData } from "../lib/contact-form.server";
@@ -17,16 +19,20 @@ export async function action({ request }: Route.ActionArgs) {
 
 export function meta({ }: Route.MetaArgs) {
     return [
+        { tagName: "link" as const, rel: "canonical", href: new URL("/contact", siteOrigin).href },
+        { property: "og:url", content: new URL("/contact", siteOrigin).href },
         { title: "THU Design Projects | Contact" },
-        { name: "description", content: "Get in touch with THU Design Projects. We are currently evaluating new residential and commercial commissions for late 2026." },
+        { name: "description", content: "Contact THU Design Projects to discuss a residential or commercial design commission and tell the studio about your proposed project." },
         // Open Graph tags
+        { property: "og:type", content: "website" },
         { property: "og:title", content: "THU Design Projects | Contact" },
-        { property: "og:description", content: "Get in touch with THU Design Projects. We are currently evaluating new residential and commercial commissions for late 2026." },
-        { property: "og:image", content: "/projects/quayside_dr_680/quayside-dr-680-4405-new-westminster-1.avif" },
+        { property: "og:description", content: "Contact THU Design Projects to discuss a residential or commercial design commission and tell the studio about your proposed project." },
+        { property: "og:image", content: new URL(socialPreview("/projects/quayside_dr_680/quayside-dr-680-4405-new-westminster-1.avif"), siteOrigin).href },
         // Twitter Card tags
+        { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: "THU Design Projects | Contact" },
-        { name: "twitter:description", content: "Get in touch with THU Design Projects. We are currently evaluating new residential and commercial commissions for late 2026." },
-        { name: "twitter:image", content: "/projects/quayside_dr_680/quayside-dr-680-4405-new-westminster-1.avif" },
+        { name: "twitter:description", content: "Contact THU Design Projects to discuss a residential or commercial design commission and tell the studio about your proposed project." },
+        { name: "twitter:image", content: new URL(socialPreview("/projects/quayside_dr_680/quayside-dr-680-4405-new-westminster-1.avif"), siteOrigin).href },
     ];
 }
 
